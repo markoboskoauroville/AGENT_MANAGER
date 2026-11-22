@@ -115,6 +115,7 @@ def status():
     for f in glob.glob(HOME + "/.cache/claude-api-sessions/*.json"):   # interactive API sessions, written by the status line
         try: spent += float(json.load(open(f)).get("cost", 0) or 0)
         except Exception: pass
+    sys.path.insert(0, HOME + "/Developer/claude-code/tools"); import api_credit   # the ONE credit number
     spent_today = sum(r.get("cost", 0) for r in rows if r.get("ts", "").startswith(today))
     first = min((r["ts"] for r in rows if r.get("ts")), default=None)
     d = max(1.0, (time.time() - datetime.datetime.fromisoformat(first).timestamp()) / 86400) if first else None
@@ -129,9 +130,9 @@ def status():
     except Exception: pass
     if eq is None:
         by = burn(7); eq = (round(sum(r["usd"] for r in by.values()) / 7, 2), time.time())
-    o = {"estimate": True, "credit": CREDIT, "spent": round(spent, 2), "left": round(CREDIT - spent, 2),
+    o = {"estimate": True, "credit": CREDIT, "spent": round(spent, 2), "left": round(api_credit.left(), 2),
          "today": round(spent_today, 2), "per_day": round(rate, 2) if rate else None,
-         "days_left": round((CREDIT - spent) / rate, 1) if rate else None, "runs": len(rows), "mode_on": on,
+         "days_left": round(api_credit.left() / rate, 1) if rate else None, "runs": len(rows), "mode_on": on,
          "updated": time.strftime("%H:%M:%S"),
          "max_equiv_per_day": eq[0], "eq_at": eq[1], "asked": asked,
          "note": "estimate from local run costs; real balance: platform.claude.com/settings/billing"}
