@@ -6,6 +6,7 @@ Read-only. Every remote call has a timeout, so a dead machine shows as "unreacha
 No secrets, no addresses: hosts are names (chromium-vm, via ssh over the tailnet), phones are what adb lists."""
 import glob, json, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
+import os as _os; _os.environ["TAILSCALE_BE_CLI"] = "1"  # 15.12.2026: else the Tailscale binary may open a second menu-bar program
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I has no script dir; worker_watch.py sits beside this file
 try:
