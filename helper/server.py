@@ -5,6 +5,7 @@ never 0.0.0.0, never the LAN. Token in ~/Downloads/API/agent-manager-token.txt (
 Started and stopped by the app (one app owns its engine). Port 8847."""
 import hmac, json, os, re, secrets, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os as _os; _os.environ["TAILSCALE_BE_CLI"] = "1"  # 15.12.2026: else the Tailscale binary may open a second menu-bar program
 
 PORT = 8847
 HERE = os.path.dirname(os.path.abspath(__file__))
